@@ -20,7 +20,7 @@ function runCli(args: string, cwd?: string): string {
   }
 }
 
-describe('CLI E2E — npx acp-visualizer', () => {
+describe('CLI E2E — acp-visualizer', () => {
   it('--version prints version', () => {
     const out = runCli('--version');
     expect(out).toContain('acp-visualizer v');

@@ -1,6 +1,7 @@
 import yaml from 'js-yaml';
 import type { ProgressData, Milestone, Task } from './types';
-import { progressDataSchema } from './schemas';
+import type { ZodError } from 'zod';
+import { milestoneSchema, progressDataSchema, taskSchema } from './schemas';
 
 /**
  * Recursively convert any Date objects to ISO date strings.
@@ -40,6 +41,54 @@ function normalizeStatus(s: unknown): string {
   return STATUS_MAP[raw] ?? raw;
 }
 
+function isObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function firstIssue(error: ZodError): string {
+  const issue = error.issues[0];
+  return `${issue.path.join('.') || 'entry'}: ${issue.message}`;
+}
+
+/**
+ * Take out milestones and tasks that are not valid, so that one bad entry
+ * does not hide every other one. Each is named in the returned list.
+ */
+function removeInvalidEntries(doc: Record<string, unknown>): { doc: Record<string, unknown>; skipped: string[] } {
+  const skipped: string[] = [];
+  const result = { ...doc };
+
+  if (isObject(doc.milestones)) {
+    const milestones: Record<string, unknown> = {};
+    for (const [mid, m] of Object.entries(doc.milestones)) {
+      const parsed = milestoneSchema.safeParse(m);
+      if (parsed.success) milestones[mid] = m;
+      else skipped.push(`${mid} — ${firstIssue(parsed.error)}`);
+    }
+    result.milestones = milestones;
+  }
+
+  if (isObject(doc.tasks)) {
+    const tasks: Record<string, unknown> = {};
+    for (const [mid, list] of Object.entries(doc.tasks)) {
+      if (!Array.isArray(list)) {
+        skipped.push(`${mid} tasks — expected a list`);
+        continue;
+      }
+      tasks[mid] = list.filter((t, i) => {
+        const parsed = taskSchema.safeParse(t);
+        if (parsed.success) return true;
+        const id = isObject(t) && t.id ? String(t.id) : `task ${i + 1}`;
+        skipped.push(`${mid} ${id} — ${firstIssue(parsed.error)}`);
+        return false;
+      });
+    }
+    result.tasks = tasks;
+  }
+
+  return { doc: result, skipped };
+}
+
 /**
  * Normalize raw YAML data before Zod validation.
  *
@@ -64,7 +113,8 @@ function normalizeYaml(doc: Record<string, unknown>): Record<string, unknown> {
   if (doc.tasks && typeof doc.tasks === 'object') {
     const tasks: Record<string, unknown> = {};
     for (const [mid, taskList] of Object.entries(doc.tasks as Record<string, unknown>)) {
-      tasks[mid] = (taskList as Array<Record<string, unknown>> ?? []).map((t) => ({
+      if (!Array.isArray(taskList)) { tasks[mid] = taskList ?? []; continue; }
+      tasks[mid] = taskList.map((t) => (!isObject(t) ? t : {
         ...t,
         status: normalizeStatus(t.status),
         // Strip null file fields — Zod expects string | undefined, not null
@@ -90,7 +140,8 @@ function normalizeYaml(doc: Record<string, unknown>): Record<string, unknown> {
   if (doc.milestones && typeof doc.milestones === 'object') {
     const milestones: Record<string, unknown> = {};
     for (const [mid, m] of Object.entries(doc.milestones as Record<string, unknown>)) {
-      const ms = m as Record<string, unknown>;
+      if (!isObject(m)) { milestones[mid] = m; continue; }
+      const ms = m;
       milestones[mid] = {
         ...ms,
         status: normalizeStatus(ms.status),
@@ -112,7 +163,7 @@ export function parseProgressYaml(raw: string): ProgressData {
   const cleanDoc = sanitizeDates(rawDoc) as Record<string, unknown>;
 
   // Normalize format variants (array milestones, alt statuses, summary vs description)
-  const normalized = normalizeYaml(cleanDoc);
+  const { doc: normalized, skipped } = removeInvalidEntries(normalizeYaml(cleanDoc));
 
   // Zod validates the cleaned structure
   const doc = progressDataSchema.parse(normalized);
@@ -140,5 +191,6 @@ export function parseProgressYaml(raw: string): ProgressData {
     next_steps: doc.next_steps,
     notes: doc.notes,
     current_blockers: doc.current_blockers,
+    skipped,
   };
 }

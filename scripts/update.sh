@@ -105,6 +105,8 @@ echo ""
 # ── Apply updates ───────────────────────────────────────────────────────────
 
 echo "  → Pulling updates..."
+# "npm install" edits this file, which would block the pull. Dev clones are left alone.
+if [ "$DIR" = "$INSTALL_DIR" ]; then git checkout -- package-lock.json; fi
 if ! git pull --ff-only origin "$REPO_BRANCH"; then
   echo "  ✗ Pull failed. Your branch may have diverged."
   echo "  → Try: cd $DIR && git reset --hard origin/$REPO_BRANCH"

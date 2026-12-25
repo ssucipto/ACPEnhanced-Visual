@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState, useCallback, useEffect } from 'react'
+import { SkippedEntries } from '../components/SkippedEntries'
 import { NextSteps } from '../components/NextSteps'
 import { OverallProgress } from '../components/OverallProgress'
 import { ProjectHeader } from '../components/ProjectHeader'
@@ -39,6 +40,7 @@ function ProjectTab({ config, visible }: { config: ProjectConfig; visible: boole
       {error && <ErrorCard error={error} />}
       {data && (
         <div className="p-6 max-w-4xl mx-auto space-y-6">
+          <SkippedEntries items={data.skipped} />
           <ProjectHeader project={data.project} />
           <OverallProgress milestones={Object.values(data.milestones)} />
           <NextSteps items={data.next_steps} />

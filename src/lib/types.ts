@@ -6,6 +6,8 @@ export interface ProgressData {
   next_steps: string[];
   notes: string[];
   current_blockers: string[];
+  /** Milestones and tasks left out because they are not valid, one message each */
+  skipped?: string[];
 }
 
 export interface ProjectMetadata {
@@ -36,7 +38,7 @@ export interface Task {
   id: string;
   name: string;
   priority: number;
-  status: 'completed' | 'in_progress' | 'not_started' | 'blocked';
+  status: 'completed' | 'in_progress' | 'not_started' | 'active' | 'planned' | 'blocked';
   started: string | null;
   file: string;
   estimated_hours: string;

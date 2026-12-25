@@ -1,12 +1,12 @@
 # 🚀 ACP Progress Visualizer
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.5.4-blue?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.5.5-blue?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/status-active-brightgreen?style=flat-square" alt="Status">
   <img src="https://img.shields.io/badge/ACP%20Enhanced-v6.9.1-6e47ff?style=flat-square" alt="ACP Enhanced">
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License">
   <img src="https://img.shields.io/badge/milestones-17%20(16%20done,%201%20planned)-blueviolet?style=flat-square" alt="Milestones">
-  <img src="https://img.shields.io/badge/tests-110%20passing-success?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/tests-115%20passing-success?style=flat-square" alt="Tests">
   <img src="https://img.shields.io/badge/audits-37-lightgrey?style=flat-square" alt="Audits">
 </p>
 
@@ -46,7 +46,7 @@
 
 ### Developer Experience
 - ⏹ **Stop Server Button** — one-click shutdown from the browser
-- 🚀 **npx acp-visualizer** — zero-install CLI with auto-detect
+- 🚀 **acp-visualizer** — command-line launcher with auto-detect
 - 📂 **Collapsible Sidebar** — icon-only mode (w-14) saves space, organized into 5 sections
 - 📖 **Command Reference** — searchable /commands page with 70 ACP + visualizer commands
 - 📄 **Markdown Viewer 2.0** — syntax highlighting, TOC, dark mode, fullscreen, drag-and-drop
@@ -58,7 +58,7 @@
 - 🌐 **Multi-Project Normalization** — supports ACP format variants (array milestones, alt statuses)
 
 ### Upcoming (M41 — Planned)
-- 🔗 **Smart CLI Attach** — `npx acp-visualizer` detects running instance, attaches new projects instead of spawning new servers
+- 🔗 **Smart CLI Attach** — `acp-visualizer` detects running instance, attaches new projects instead of spawning new servers
 - 📁 **Folder Picker** — browse for ACP project folders in the Add Project dialog, auto-discovers progress.yaml
 - 🏥 **Health Endpoint** — live server status (port, PID, uptime, project count)
 - 🖥️ **Cross-Platform** — Windows, macOS, Linux support for CLI, folder scanner, and browser open
@@ -74,14 +74,14 @@
 
 | Branch | Purpose | CI |
 |--------|---------|----|
-| `main` | Stable releases. PRs from `develop` trigger npm publish + GitHub Release | ✅ Full CI + Release |
+| `main` | Stable releases. PRs from `develop` trigger a GitHub Release | ✅ Full CI + Release |
 | `develop` | Active development for M41+ milestones. Bug fixes, new features | ✅ Full CI |
 
 **Workflow**:
 1. Work on `develop` for milestone implementation
 2. Open PR from `develop` → `main` when milestone is complete
 3. CI runs tests, build, coverage on both branches
-4. Merging to `main` triggers automated npm publish + GitHub Release
+4. Merging to `main` triggers an automated GitHub Release
 
 ### One-liner install
 ```bash
@@ -96,11 +96,6 @@ acp-visualizer --repo owner/repo            # GitHub remote
 acp-visualizer --path /custom/path.yaml     # custom path
 ```
 
-### Or via npx (zero-install)
-```bash
-npx acp-visualizer
-```
-
 ### Manual clone
 ```bash
 git clone https://github.com/ssucipto/ACPEnhanced-Visual
@@ -112,7 +107,7 @@ PROGRESS_YAML_PATH=../acp-enhanced/agent/progress.yaml npm run visualize
 
 ## 📦 Installation (Alongside ACP Enhanced)
 
-The visualizer works alongside any ACP Enhanced project. Three install options:
+The visualizer works alongside any ACP Enhanced project. Two install options:
 
 ### Option A: curl one-liner (recommended)
 ```bash
@@ -120,13 +115,7 @@ curl -fsSL https://raw.githubusercontent.com/ssucipto/ACPEnhanced-Visual/main/sc
 ```
 This clones to `~/.acp/visualizer/`, installs dependencies, and links `acp-visualizer` to `~/.local/bin/`. Make sure `~/.local/bin` is in your PATH.
 
-### Option B: npx (zero-install)
-```bash
-npx acp-visualizer
-```
-No install needed. Downloads and runs on the fly.
-
-### Option C: Manual clone
+### Option B: Manual clone
 ```bash
 git clone https://github.com/ssucipto/ACPEnhanced-Visual ~/.acp/visualizer
 cd ~/.acp/visualizer && npm install && npm link
@@ -353,8 +342,8 @@ VITE_ENABLE_DEVTOOLS=true npm run dev
 ```
 
 **Still seeing issues?** Verify:
-- Visualizer version ≥ 1.5.3: `npx acp-visualizer --version`
-- No stale install: `rm -rf ~/.acp/visualizer && npx acp-visualizer@latest`
+- Visualizer version ≥ 1.5.3: `acp-visualizer --version`
+- No stale install: `acp-visualizer --update`
 - Node.js ≥ 18: `node --version`
 
 ---

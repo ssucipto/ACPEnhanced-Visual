@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * acp-visualizer CLI — npx acp-visualizer [options] [path]
+ * acp-visualizer CLI — acp-visualizer [options] [path]
  *
  * Auto-detects ACP projects by walking up from CWD looking for
  * agent/progress.yaml. Supports local paths, GitHub repos, port
@@ -89,7 +89,7 @@ if (flags.version) {
 if (flags.help) {
   console.log(`acp-visualizer — ACP Enhanced Progress Dashboard
 
-Usage: npx acp-visualizer [options] [path]
+Usage: acp-visualizer [options] [path]
 
 Options:
   --path <file>     Local progress.yaml path
@@ -101,10 +101,10 @@ Options:
   --help, -h        Show this help
 
 Examples:
-  npx acp-visualizer                                    # auto-detect from CWD
-  npx acp-visualizer --path ../my-project/agent/progress.yaml
-  npx acp-visualizer --repo ssucipto/acp-enhanced
-  npx acp-visualizer --port 4000 --no-open
+  acp-visualizer                                    # auto-detect from CWD
+  acp-visualizer --path ../my-project/agent/progress.yaml
+  acp-visualizer --repo ssucipto/acp-enhanced
+  acp-visualizer --port 4000 --no-open
 
 Repository: https://github.com/ssucipto/ACPEnhanced-Visual`);
   process.exit(0);
@@ -146,8 +146,8 @@ if (flags.repo) {
     env.PROGRESS_YAML_PATH = detected;
   } else {
     console.error('No ACP project found. Walked up from CWD but no agent/progress.yaml found.');
-    console.error('Specify: npx acp-visualizer --path /path/to/agent/progress.yaml');
-    console.error('Or:     npx acp-visualizer --repo owner/repo');
+    console.error('Specify: acp-visualizer --path /path/to/agent/progress.yaml');
+    console.error('Or:     acp-visualizer --repo owner/repo');
     process.exit(1);
   }
 }

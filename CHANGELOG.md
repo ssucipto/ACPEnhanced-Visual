@@ -5,6 +5,25 @@ All notable changes to ACP Enhanced Visualizer will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.5.5] - 2026-12-25
+
+### Changed
+
+- One invalid milestone or task no longer stops the whole `progress.yaml` from
+  opening. It is left out, and the dashboard says which entry and why.
+- Tasks may have the status `planned`, like milestones.
+
+### Fixed
+
+- Removed the `npx acp-visualizer` instructions. The package is not on npm, so anyone
+  could register that name and `npx` would run their code. Use `scripts/install.sh`
+  or a clone instead.
+- Merging to `main` no longer tries to publish to npm, and `package.json` is marked private.
+- The release workflow reads the version correctly; its tag used to come out as just `v`.
+- Installing no longer edits `package-lock.json`, which could make a later update fail.
+
 ## [1.5.4] - 2026-06-07
 
 ### Added

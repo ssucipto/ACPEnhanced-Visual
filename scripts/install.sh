@@ -18,6 +18,8 @@ if [ -d "$INSTALL_DIR" ]; then
   echo "  ✓ Visualizer already installed at $INSTALL_DIR"
   echo "  → Updating..."
   cd "$INSTALL_DIR"
+  # Earlier versions ran "npm install" here, which edits this file and blocks the pull
+  git checkout -- package-lock.json
   git pull --ff-only
 else
   echo "  → Cloning to $INSTALL_DIR..."
@@ -28,7 +30,7 @@ fi
 # Install dependencies
 echo "  → Installing dependencies..."
 cd "$INSTALL_DIR"
-npm install
+npm ci
 echo "  ✓ Dependencies installed"
 
 # Link the CLI globally (avoid npm link — it ignores user prefix on macOS)
@@ -60,6 +62,3 @@ echo "    acp-visualizer                           # auto-detect from CWD"
 echo "    acp-visualizer --path /path/to/progress.yaml"
 echo "    acp-visualizer --update                   # update to latest version"
 echo "    acp-visualizer --repo owner/repo"
-echo ""
-echo "  Or via npx (zero-install):"
-echo "    npx acp-visualizer"

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { FilterBar, type StatusFilter } from '../components/FilterBar'
 import { MilestoneTable } from '../components/MilestoneTable'
 import { MilestoneTree } from '../components/MilestoneTree'
+import { SkippedEntries } from '../components/SkippedEntries'
 import { ErrorCard } from '../components/ErrorCard'
 import { useProgressData } from '../lib/data-source'
 
@@ -45,7 +46,8 @@ function MilestonesPage() {
         </div>
       </div>
 
-      <div className="mb-4">
+      <div className="mb-4 space-y-3">
+        <SkippedEntries items={data.skipped} />
         <FilterBar value={filter} onChange={setFilter} />
       </div>
 

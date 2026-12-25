@@ -74,14 +74,14 @@
 
 | Branch | Purpose | CI |
 |--------|---------|----|
-| `main` | Stable releases. PRs from `develop` trigger npm publish + GitHub Release | ✅ Full CI + Release |
+| `main` | Stable releases. PRs from `develop` trigger a GitHub Release | ✅ Full CI + Release |
 | `develop` | Active development for M41+ milestones. Bug fixes, new features | ✅ Full CI |
 
 **Workflow**:
 1. Work on `develop` for milestone implementation
 2. Open PR from `develop` → `main` when milestone is complete
 3. CI runs tests, build, coverage on both branches
-4. Merging to `main` triggers automated npm publish + GitHub Release
+4. Merging to `main` triggers an automated GitHub Release
 
 ### One-liner install
 ```bash

@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed the `npx acp-visualizer` instructions. The package is not on npm, so anyone
   could register that name and `npx` would run their code. Use `scripts/install.sh`
   or a clone instead.
+- Merging to `main` no longer tries to publish to npm, and `package.json` is marked private.
+- The release workflow reads the version correctly; its tag used to come out as just `v`.
 
 ## [1.5.4] - 2026-06-07
 

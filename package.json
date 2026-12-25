@@ -1,7 +1,7 @@
 {
   "name": "acp-visualizer",
   "version": "1.5.4",
-  "private": false,
+  "private": true,
   "type": "module",
   "bin": {
     "acp-visualizer": "bin/acp-visualizer.mjs"
@@ -17,10 +17,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "prepublishOnly": "npm run build && npm test",
-    "publish:patch": "npm version patch && npm publish",
-    "publish:minor": "npm version minor && npm publish"
+    "test:coverage": "vitest run --coverage"
   },
   "files": [
     "dist/",

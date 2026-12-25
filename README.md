@@ -1,12 +1,12 @@
 # 🚀 ACP Progress Visualizer
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.5.4-blue?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.5.5-blue?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/status-active-brightgreen?style=flat-square" alt="Status">
   <img src="https://img.shields.io/badge/ACP%20Enhanced-v6.9.1-6e47ff?style=flat-square" alt="ACP Enhanced">
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License">
   <img src="https://img.shields.io/badge/milestones-17%20(16%20done,%201%20planned)-blueviolet?style=flat-square" alt="Milestones">
-  <img src="https://img.shields.io/badge/tests-110%20passing-success?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/tests-115%20passing-success?style=flat-square" alt="Tests">
   <img src="https://img.shields.io/badge/audits-37-lightgrey?style=flat-square" alt="Audits">
 </p>
 

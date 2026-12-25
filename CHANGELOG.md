@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.5] - 2026-12-25
+
 ### Changed
 
 - One invalid milestone or task no longer stops the whole `progress.yaml` from
@@ -20,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or a clone instead.
 - Merging to `main` no longer tries to publish to npm, and `package.json` is marked private.
 - The release workflow reads the version correctly; its tag used to come out as just `v`.
+- Installing no longer edits `package-lock.json`, which could make a later update fail.
 
 ## [1.5.4] - 2026-06-07
 

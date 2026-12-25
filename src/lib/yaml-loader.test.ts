@@ -80,3 +80,45 @@ describe('parseProgressYaml', () => {
     expect(result.project.current_milestone).toBe('M25');
   });
 });
+
+describe('parseProgressYaml with invalid entries', () => {
+  const file = (milestones: string, tasks: string) => `project:
+  name: x
+  version: 1.0.0
+  started: 2026-01-01
+  status: active
+  current_milestone: M1
+  description: d
+milestones:
+${milestones}tasks:
+${tasks}`;
+  const m = (id: string, status: string) => `  ${id}:\n    name: ${id}\n    priority: 1\n    status: ${status}\n    progress: 0\n`;
+  const t = (id: string, status: string) => `  - id: ${id}\n    name: ${id}\n    priority: 1\n    status: ${status}\n`;
+
+  it('skips and names only the bad task', () => {
+    const r = parseProgressYaml(file(m('M1', 'active'), '  M1:\n' + t('task-1', 'completed') + t('task-2', 'deferred')));
+    expect(r.tasks['M1'].map((x) => x.id)).toEqual(['task-1']);
+    expect(r.skipped).toHaveLength(1);
+    expect(r.skipped?.[0]).toContain('M1 task-2 — status');
+  });
+  it('skips and names only the bad milestone', () => {
+    const r = parseProgressYaml(file(m('M1', 'active') + m('M2', 'someday'), '  M1:\n' + t('task-1', 'completed')));
+    expect(Object.keys(r.milestones)).toEqual(['M1']);
+    expect(r.skipped?.[0]).toContain('M2 — status');
+  });
+  it('accepts planned tasks and reports nothing for a valid file', () => {
+    const r = parseProgressYaml(file(m('M1', 'planned'), '  M1:\n' + t('task-1', 'planned')));
+    expect(r.tasks['M1']).toHaveLength(1);
+    expect(r.skipped).toEqual([]);
+    expect(parseProgressYaml(fixtureRaw).skipped).toEqual([]);
+  });
+  it('survives entries that are not objects or lists', () => {
+    const r = parseProgressYaml(file(m('M1', 'active') + '  M2: text\n', '  M1:\n  - just text\n' + t('task-1', 'completed') + '  M2: text\n  M3:\n'));
+    expect(r.tasks['M1']).toHaveLength(1);
+    expect(r.tasks['M3']).toEqual([]);
+    expect(r.skipped).toHaveLength(3);
+  });
+  it('still refuses a file without a valid project', () => {
+    expect(() => parseProgressYaml('milestones: {}\ntasks: {}\n')).toThrow();
+  });
+});

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- One invalid milestone or task no longer stops the whole `progress.yaml` from
+  opening. It is left out, and the dashboard says which entry and why.
+- Tasks may have the status `planned`, like milestones.
+
 ### Fixed
 
 - Removed the `npx acp-visualizer` instructions. The package is not on npm, so anyone

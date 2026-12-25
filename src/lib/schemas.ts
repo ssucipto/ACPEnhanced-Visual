@@ -48,7 +48,7 @@ export const taskSchema = z.object({
   id: z.string(),
   name: z.string(),
   priority: z.number(),
-  status: z.enum(['active', 'in_progress', 'completed', 'not_started', 'blocked']),
+  status: z.enum(['active', 'in_progress', 'completed', 'not_started', 'planned', 'blocked']),
   started: nullableDateString.optional(),
   file: z.string().optional(),
   estimated_hours: numberString.optional(),
